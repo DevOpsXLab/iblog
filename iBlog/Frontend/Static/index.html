@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>iBlog — learn DevOps in depth</title>
+  <meta name="description" content="iBlog: learn DevOps in depth by building one real project in many programming languages." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@400;500&family=Inter+Tight:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    try { if ((localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark") document.documentElement.classList.add("dark"); } catch (_) {}
+  </script>
+</head>
+<body>
+  <div id="splash" aria-hidden="true">
+    <div class="splash-stars"></div>
+    <canvas id="splash-gl"></canvas>
+    <div class="splash-mark"><span class="splash-i">X</span>iBlog</div>
+    <div class="splash-orbit"><span></span></div>
+  </div>
+  <script src="splash.js"></script>
+  <script>
+  // Lift the splash once fonts and the 3D Earth are ready (≥3s so the scene plays); 8s cap so a slow 16k texture never traps the page.
+  (() => {
+  const splash = document.getElementById("splash");
+  if (splash) {
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    const earth = new Promise((r) => addEventListener("iblog:earth-ready", r, { once: true }));
+    Promise.race([Promise.all([document.fonts?.ready, earth, wait(3000)]), wait(8000)]).then(() => {
+      requestAnimationFrame(() => {
+        splash.classList.add("out");
+        setTimeout(() => splash.remove(), 600);
+      });
+    });
+  }
+  })();
+  </script>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar" data-chrome>
+    <div class="shell bar">
+      <a href="#" class="wordmark" aria-label="iBlog home"><span class="mark" aria-hidden="true">X</span>DevOps<b>X</b>Lab</a>
+      <nav class="nav" aria-label="Main">
+        <a href="#goal">Goal</a>
+        <a href="#roadmap">Plan</a>
+        <a href="#tech">Architecture</a>
+        <a href="#metrics">Benchmarks</a>
+      </nav>
+      <button class="icon-btn" id="theme" type="button" aria-label="Toggle theme">◐</button>
+      <button class="icon-btn menu-btn" id="menu" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero grain">
+      <div class="shell">
+        <p class="pill reveal"><span class="dot" aria-hidden="true"></span> Open source · DevOps lab</p>
+        <h1 class="headline reveal">Learn DevOps<br /><span class="gradient" id="rotate">in depth</span>.</h1>
+        <p class="lead reveal">One real project — <b>iBlog</b> — built in many programming languages. We <b>build, test, deploy and monitor</b> each one to learn DevOps hands-on, in depth.</p>
+        <div class="cta reveal">
+          <a class="btn btn-solid" href="#roadmap">See the plan →</a>
+          <a class="btn btn-outline" href="#goal">Why this way?</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="goal" class="shell section">
+      <p class="kicker reveal">01 · Goal</p>
+      <h2 class="h2 reveal">Different code — <span class="gradient">same pipeline</span>.</h2>
+      <div class="grid3">
+        <article class="panel reveal">
+          <span class="ico">!</span><h3>Problem</h3>
+          <p>Most DevOps tutorials stop at “hello world”. A real project has a database, cache, queue, migrations, secrets and monitoring — and every language builds differently.</p>
+        </article>
+        <article class="panel reveal">
+          <span class="ico">⇄</span><h3>Approach</h3>
+          <p>One product, one API contract. Backend in Go, Rust, Java, C#, Node.js, Python, PHP and Ruby; frontend and mobile in several stacks too. Every one goes through the same pipeline.</p>
+        </article>
+        <article class="panel reveal">
+          <span class="ico">◎</span><h3>Outcome</h3>
+          <p>A working Dockerfile, CI, deployment and dashboard for every language — plus an honest comparison: image size, build time, memory, latency.</p>
+        </article>
+      </div>
+      <div class="not reveal">
+        <span class="kicker">Why iBlog</span>
+        <p>iBlog is the vehicle, not the goal. It is complex enough (auth, uploads, feeds, notifications, Kafka) that the DevOps problems are real.</p>
+      </div>
+
+      <h3 class="h3 reveal">What we try</h3>
+      <div class="people">
+        <div class="person reveal main"><b>Backend</b><span>8 languages · monolith</span><p>Go, Rust, Java, C#, Node.js, Python, PHP, Ruby — same API.</p><em>core</em></div>
+        <div class="person reveal"><b>Microservice</b><span>Go · 11 services</span><p>gRPC, Kafka, outbox/inbox, Postgres and Redis per service.</p></div>
+        <div class="person reveal"><b>Web</b><span>client + admin</span><p>React, Vue, Angular, Flutter Web, static.</p></div>
+        <div class="person reveal"><b>Mobile</b><span>3 stack</span><p>Flutter, React Native, Java (Android).</p></div>
+      </div>
+    </section>
+
+    <section id="roadmap" class="band">
+      <div class="shell section">
+        <p class="kicker reveal">02 · DevOps plan</p>
+        <h2 class="h2 reveal">From code to production, step by step.</h2>
+        <p class="sub reveal">Every stage applies to every stack. We see how a solution that works in one language changes in another.</p>
+        <ol class="timeline" id="timeline"></ol>
+      </div>
+    </section>
+
+    <section id="tech" class="shell section">
+      <p class="kicker reveal">03 · Architecture experiment</p>
+      <h2 class="h2 reveal">From monolith to <span class="gradient">Go microservices</span>.</h2>
+      <p class="sub reveal">We run the same product in two architectures. The microservice side — DDD, Postgres per service, sync gRPC, async Kafka (outbox + inbox) — makes deploying and observing much harder, and that is exactly what we study.</p>
+      <div class="progress reveal">
+        <div class="progress-head"><span class="kicker">Go service sprints</span><span class="mono" id="pct">0%</span></div>
+        <div class="bar-track"><div class="bar-fill" id="fill"></div></div>
+      </div>
+      <div class="sprints" id="sprints"></div>
+      <div class="not reveal">
+        <span class="kicker">Next</span>
+        <p>Infra by hand: Kafka/Postgres/Redis compose, Envoy, CI, Kubernetes, OpenTelemetry.</p>
+      </div>
+    </section>
+
+    <section id="metrics" class="band">
+      <div class="shell section">
+        <p class="kicker reveal">04 · Benchmarks</p>
+        <h2 class="h2 reveal">Every language, compared <span class="gradient">in numbers</span>.</h2>
+        <p class="sub reveal">Same endpoints, same load, same infra. Only the language and framework change.</p>
+        <div class="people" id="kpis"></div>
+      </div>
+    </section>
+
+    <section class="shell section">
+      <div class="final reveal">
+        <h2 class="h2">Build. Break. Ship. Learn.</h2>
+        <p class="sub">The project is open — code, plan and mistakes are public. Pick any stack and try it yourself.</p>
+        <a class="btn btn-accent" href="#roadmap">Back to the plan</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell foot" data-chrome>
+    <span>© <span id="year"></span> iBlog · open source</span>
+    <a href="#">Back to top ↑</a>
+  </footer>
+
+  <!-- sky.js: client's Galaxy + EarthHorizon bundled 1:1 (stars, sun, Earth, satellites) -->
+  <div id="sky"></div>
+
+  <script type="module" src="script.js"></script>
+  <script src="sky.js" defer></script>
+</body>
+</html>

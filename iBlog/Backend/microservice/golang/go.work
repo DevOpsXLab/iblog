@@ -1,0 +1,16 @@
+go 1.27.1
+
+use (
+	./analytics-service
+	./api-gateway
+	./content-service
+	./contracts
+	./engagement-service
+	./identity-service
+	./importer
+	./media-service
+	./moderation-service
+	./notification-service
+	./publication-service
+	./social-service
+)

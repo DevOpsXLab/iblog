@@ -1,0 +1,5 @@
+{
+  "API_URL": "http://localhost:8088",
+  "WEB_URL": "http://localhost:8081",
+  "LOCAL_DRAFTS": "1"
+}
